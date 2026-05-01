@@ -1,0 +1,396 @@
+:root {
+  --bg: #101216;
+  --panel: #1b2027;
+  --panel-soft: #242b35;
+  --line: #343d4b;
+  --text: #f7f1e8;
+  --muted: #aeb7c4;
+  --teal: #56d6c2;
+  --amber: #f5bd45;
+  --rose: #ff6f91;
+  --blue: #7aa7ff;
+  --green: #8fd46b;
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.32);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    linear-gradient(135deg, rgba(86, 214, 194, 0.12), transparent 32%),
+    linear-gradient(315deg, rgba(255, 111, 145, 0.12), transparent 34%),
+    var(--bg);
+  font-family: Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+.app {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 40px;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--teal);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 7vw, 5.5rem);
+  line-height: 0.92;
+}
+
+.reset-button,
+.upgrade-button,
+.burst-button {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #111418;
+  background: var(--amber);
+  cursor: pointer;
+  font-weight: 800;
+  transition: transform 140ms ease, filter 140ms ease, border-color 140ms ease;
+}
+
+.reset-button {
+  flex: 0 0 auto;
+  padding: 10px 14px;
+  color: var(--text);
+  background: transparent;
+  border-color: var(--line);
+}
+
+.reset-button:hover,
+.upgrade-button:hover,
+.burst-button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.number-panel,
+.progress-area,
+.log-panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(27, 32, 39, 0.94);
+  box-shadow: var(--shadow);
+}
+
+.number-panel {
+  padding: 24px;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.number-panel::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--teal), var(--amber), var(--rose), var(--blue));
+  opacity: 0.9;
+}
+
+.panel-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.main-number {
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+  font-size: clamp(2.6rem, 9vw, 7rem);
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.stats-grid div,
+.progress-block,
+.upgrade-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-soft);
+}
+
+.stats-grid div {
+  padding: 12px;
+  min-width: 0;
+}
+
+.stats-grid span,
+.upgrade-meta,
+.upgrade-description {
+  display: block;
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
+.stats-grid strong {
+  display: block;
+  margin-top: 5px;
+  color: var(--text);
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+
+.progress-area {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.progress-block {
+  padding: 14px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.progress-header strong {
+  color: var(--text);
+}
+
+.progress-bar {
+  height: 12px;
+  border-radius: 999px;
+  background: #101419;
+  overflow: hidden;
+}
+
+.progress-bar div {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--teal), var(--amber));
+  transition: width 180ms linear;
+}
+
+.clear-progress div {
+  background: linear-gradient(90deg, var(--blue), var(--rose), var(--amber));
+}
+
+.message-area {
+  min-height: 42px;
+  margin-bottom: 14px;
+}
+
+.toast {
+  padding: 12px 14px;
+  border: 1px solid rgba(245, 189, 69, 0.45);
+  border-radius: 8px;
+  color: #1a1200;
+  background: #ffd36f;
+  font-weight: 800;
+  box-shadow: var(--shadow);
+  animation: slideIn 220ms ease;
+}
+
+.upgrade-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.upgrade-card {
+  min-height: 0;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.upgrade-card.locked {
+  opacity: 0.56;
+}
+
+.upgrade-card h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.upgrade-level {
+  color: var(--teal);
+  font-weight: 800;
+}
+
+.upgrade-description {
+  min-height: 58px;
+  line-height: 1.45;
+}
+
+.upgrade-cost {
+  margin-top: auto;
+  font-weight: 800;
+}
+
+.upgrade-button,
+.burst-button {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 10px;
+}
+
+.upgrade-button:disabled,
+.burst-button:disabled {
+  color: #7d8794;
+  background: #303846;
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+}
+
+.burst-button.active {
+  background: var(--rose);
+}
+
+.log-panel {
+  padding: 16px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-title h2 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+#eventLog {
+  margin: 0;
+  padding-left: 22px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+#eventLog li:first-child {
+  color: var(--text);
+}
+
+.pop {
+  animation: pop 180ms ease;
+}
+
+.bursting {
+  background:
+    linear-gradient(135deg, rgba(255, 111, 145, 0.22), transparent 34%),
+    linear-gradient(315deg, rgba(245, 189, 69, 0.18), transparent 36%),
+    var(--bg);
+}
+
+.cleared .number-panel {
+  border-color: rgba(245, 189, 69, 0.9);
+  box-shadow: 0 0 0 1px rgba(245, 189, 69, 0.35), 0 20px 60px rgba(245, 189, 69, 0.22);
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+  100% { transform: scale(1); }
+}
+
+@keyframes slideIn {
+  from { transform: translateY(-6px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@media (max-width: 860px) {
+  .upgrade-grid,
+  .progress-area {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .app {
+    width: min(100% - 20px, 1120px);
+    padding-top: 18px;
+  }
+
+  .hero {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .stats-grid,
+  .progress-area,
+  .upgrade-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .number-panel {
+    padding: 18px;
+  }
+
+  .reset-button {
+    width: 100%;
+  }
+
+  .main-number {
+    font-size: clamp(2.2rem, 16vw, 4rem);
+  }
+
+  .stats-grid strong {
+    font-size: 1rem;
+  }
+
+  .upgrade-card {
+    padding: 14px;
+  }
+
+  .upgrade-description {
+    min-height: 0;
+  }
+
+  .upgrade-button,
+  .burst-button {
+    min-height: 46px;
+  }
+}

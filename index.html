@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoNumbers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">idle incremental game</p>
+        <h1>AutoNumbers</h1>
+      </div>
+      <button class="reset-button" id="resetButton" type="button">Reset</button>
+    </section>
+
+    <section class="number-panel" aria-live="polite">
+      <p class="panel-label">Number</p>
+      <div class="main-number pulse-target" id="numberDisplay">0</div>
+      <div class="stats-grid">
+        <div>
+          <span>Per Second</span>
+          <strong id="perSecondDisplay">+1 /s</strong>
+        </div>
+        <div>
+          <span>Total Multiplier</span>
+          <strong id="multiplierDisplay">x1.00</strong>
+        </div>
+        <div>
+          <span>Burst</span>
+          <strong id="burstStatusDisplay">Ready at 1M</strong>
+        </div>
+        <div>
+          <span>Reserve Bonus</span>
+          <strong id="reserveBonusDisplay">x1.00</strong>
+        </div>
+        <div>
+          <span>Archive Bonus</span>
+          <strong id="archiveBonusDisplay">x1.00</strong>
+        </div>
+        <div>
+          <span>Harmony Bonus</span>
+          <strong id="harmonyBonusDisplay">x1.00</strong>
+        </div>
+        <div>
+          <span>Tier Bonus</span>
+          <strong id="tierBonusDisplay">x1.00</strong>
+        </div>
+        <div>
+          <span>Total Earned</span>
+          <strong id="totalEarnedDisplay">0</strong>
+        </div>
+        <div>
+          <span>Total Spent</span>
+          <strong id="totalSpentDisplay">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="progress-area">
+      <div class="progress-block">
+        <div class="progress-header">
+          <span>次の単位まで</span>
+          <strong id="nextUnitText">1.00K</strong>
+        </div>
+        <div class="progress-bar">
+          <div id="nextUnitProgress"></div>
+        </div>
+      </div>
+      <div class="progress-block">
+        <div class="progress-header">
+          <span>クリア目標まで</span>
+          <strong>1.00Qa</strong>
+        </div>
+        <div class="progress-bar clear-progress">
+          <div id="clearProgress"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="message-area" id="messageArea" aria-live="polite"></section>
+
+    <section class="upgrade-grid" id="upgradeGrid" aria-label="強化ボタン一覧"></section>
+
+    <section class="log-panel">
+      <div class="section-title">
+        <h2>Event Log</h2>
+      </div>
+      <ol id="eventLog"></ol>
+    </section>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
